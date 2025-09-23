@@ -80,6 +80,7 @@ class _LoginPageState extends State<LoginPage> {
                           return DefaultTextfield(
                             label: 'Correo electrónico',
                             icon: Icons.email,
+                            errorText: snapshot.error?.toString(),
                             onChanged: (text) {
                               _loginBlocCubit?.changeEmail(text);//recibe los datos del usuario
                             },
@@ -96,6 +97,7 @@ class _LoginPageState extends State<LoginPage> {
                           return DefaultTextfield(
                             label: 'Contraseña',
                             icon: Icons.lock,
+                            errorText: snapshot.error?.toString(),
                             onChanged: (text) {
                               _loginBlocCubit?.changePassword(text);
                             },
@@ -122,7 +124,7 @@ class _LoginPageState extends State<LoginPage> {
                                
                               _loginBlocCubit?.login();
                               }{
-                                Fluttertoast.showToast(msg: "El formulario no es válido",
+                                Fluttertoast.showToast(msg: '',
                                 toastLength: Toast.LENGTH_LONG);
                              //  print('No valido');
                               }

@@ -14,7 +14,7 @@ class LoginBlocCubit extends Cubit<LoginBlocState> {
 
 //Validación 1
   void changeEmail(String email) {
-    if (email.length <= 3)
+    if (email.isNotEmpty && email.length <= 3)
     {
       _emailController.sink.addError('La longitud de caracteres debe ser mayor o igual a 3' );
     }
@@ -24,7 +24,7 @@ class LoginBlocCubit extends Cubit<LoginBlocState> {
   }
 //Validación 2
   void changePassword(String password) {
-    if (password.length <=3) {
+    if (password.isNotEmpty && password.length <=3) {
       _passwordController.sink.addError('El password debe de tener al menos 3 caracteres' );
     } else {
       _passwordController.sink.add(password);

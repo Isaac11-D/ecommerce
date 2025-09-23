@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class DefaultTextfield extends StatelessWidget {
-  String label; //propiedad string
+  String label;
+  String ? errorText; //propiedad string
   IconData icon;//propiedad IconData
   Function(String text) onChanged;
   bool obscureText; //función con párametro
@@ -10,6 +11,7 @@ class DefaultTextfield extends StatelessWidget {
     required this.label,//required = obligatorio
     required this.icon,
     required this.onChanged,//método
+    this.errorText,
     this.obscureText=false //para la contraseña
   });
 
@@ -26,6 +28,7 @@ class DefaultTextfield extends StatelessWidget {
           label,
           style: TextStyle(color: Colors.white),
         ),
+        errorText: errorText,
         prefixIcon: Icon(icon, color: Colors.white),
         enabledBorder: UnderlineInputBorder(
           borderSide: BorderSide(color: Colors.white),

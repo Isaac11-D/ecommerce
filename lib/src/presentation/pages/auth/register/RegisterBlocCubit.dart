@@ -20,10 +20,26 @@ Stream<String> get phoneStream =>_phoneController.stream;
 Stream<String> get passwordStream =>_passwordController.stream;
 Stream<String> get confirmStream =>_confirmPasswordController.stream;
 
+Stream<bool> get validateForm=> Rx.combineLatest6(
+nameStream,
+lastnameStream,
+emailStream,
+phoneStream,
+passwordStream,
+confirmStream, (a, b, c, d, e, f)=>true
+);
 
+void register(){
+print('Name:${_nameController.value}');
+print('Lastname: ${_lastnameController.value}');
+print('Email:${_emailController.value}');
+print('Phone:${_phoneController.value}');
+print('Password: ${_passwordController.value}');
+print('ConfirmPassword:${_confirmPasswordController.value}');
+}
 void changeName(String name)
 {
-  if(name.length<2){
+  if(name.isNotEmpty && name.length<2){
     _nameController.sink.addError('El nombre es muy corto');
   }
   else{
@@ -33,7 +49,7 @@ void changeName(String name)
 
 void changelasname(String lasname)
 {
-  if(lasname.length<2){
+  if(lasname.isNotEmpty && lasname.length<2){
     _lastnameController.sink.addError('El apellido es muy corto');
   }
   else{
@@ -57,7 +73,7 @@ void changeEmail(String email) {
 
 void changePhone(String phone)
 {
-  if(phone.length<10){
+  if(phone.isNotEmpty && phone.length<10){
   _phoneController.sink.addError('No es un numero de teléfono válido');
   }
   else{
@@ -67,7 +83,7 @@ void changePhone(String phone)
 
 void changePassword(String password)
 {
-  if(password.length<6){
+  if(password.isNotEmpty && password.length<6){
     _passwordController.sink.addError('Al menos 6 caracteres');
   }
   else{
@@ -76,7 +92,7 @@ void changePassword(String password)
 }
 void changeConfirmPassword(String confirmpassword)
 {
-  if(confirmpassword.length<6){
+  if(confirmpassword.isNotEmpty && confirmpassword.length<6){
     _confirmPasswordController.sink.addError('Al menos 6 caracteres');
   }
   else if(confirmpassword != _passwordController.value){
